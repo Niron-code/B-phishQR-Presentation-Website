@@ -1,0 +1,472 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>B-PhishQR — Blockchain QR Security</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Dot grid canvas -->
+<canvas id="dot-canvas"></canvas>
+
+<!-- ─── NAV ─────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">B-Phish<span>QR</span></div>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#simulator">Simulator</a>
+    <a href="#stats">Results</a>
+    <a href="#rqs">Research</a>
+    <a href="#limitations">Limits</a>
+    <a href="#improvements">Future</a>
+    <a href="#presenter">Presenter</a>
+  </div>
+  <a class="nav-cta" href="resource/B-PhishQR.pdf" download>View Paper →</a>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-tag">// Cybersecurity Research · 2026 · Blockchain</div>
+  <h1 class="hero-title">
+    <span class="line1">B-PhishQR</span>
+    <span class="line2">Framework</span>
+  </h1>
+  <p class="hero-sub">
+    A blockchain-inspired architecture for real-time QR code verification — stopping quishing attacks before they happen.
+  </p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="document.getElementById('problem').scrollIntoView({behavior:'smooth'})">Explore Research</button>
+    <button class="btn-ghost" onclick="document.getElementById('solution').scrollIntoView({behavior:'smooth'})">See Architecture →</button>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="val">433%</span>
+      <span class="lbl">QR scan surge<br/>2021–2023</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="val">270%</span>
+      <span class="lbl">Quishing rise<br/>in 2024</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="val">100%</span>
+      <span class="lbl">Success rate<br/>50K ops</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    Scroll
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ─── PROBLEM ──────────────────────────────────────────── -->
+<section id="problem">
+  <div class="section-label reveal">01 Problem Statement</div>
+  <h2 class="section-title reveal">Why Existing<br/>Defenses <em>Fail</em></h2>
+
+  <div class="problem-grid reveal">
+    <div class="problem-card">
+      <div class="problem-id">P1 — SHARED KEYS</div>
+      <h3>One Breach, Total Exposure</h3>
+      <p>A single compromised key exposes every QR code in the system. No isolation between codes — the attack surface is limitless.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-id">P2 — NO REVOCATION</div>
+      <h3>Codes Can't Be Recalled</h3>
+      <p>Traditional systems cannot invalidate malicious QR codes once issued. Users remain exposed indefinitely after a breach.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-id">P3 — MONOLITHIC DESIGN</div>
+      <h3>Single Point of Failure</h3>
+      <p>Centralised, monolithic architectures increase the attack surface and lack tamper resistance for secure digital transactions.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-id">P4 — ONLINE DEPENDENCY</div>
+      <h3>Requires Constant Connectivity</h3>
+      <p>URL filtering and phishing databases require continuous internet access — unusable in resource-constrained environments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SOLUTION ─────────────────────────────────────────── -->
+<section id="solution">
+  <div class="section-label reveal">02 Proposed Solution</div>
+  <h2 class="section-title reveal">The B-PhishQR<br/>Architecture</h2>
+
+  <div class="solution-grid">
+    <div>
+      <p class="reveal" style="color:var(--muted);margin-bottom:2rem;line-height:1.7;font-size:0.95rem;">
+        A three-tier, service-oriented architecture applying blockchain-inspired cryptographic chaining within a practical, enterprise-deployable framework.
+      </p>
+      <div class="tier-stack">
+        <div class="tier reveal">
+          <div class="tier-label">Tier 1 — Blockchain Server</div>
+          <h3>Immutable Ledger</h3>
+          <p>SHA-256 cryptographic hash chaining in a centralised SQLite database. Every QR creation and revocation is permanently recorded and tamper-evident.</p>
+        </div>
+        <div class="tier reveal">
+          <div class="tier-label">Tier 2 — Key Management Server</div>
+          <h3>Isolated Cryptography</h3>
+          <p>PBKDF2 master key storage with HKDF per-QR key derivation. One compromised code cannot cascade to others — ever.</p>
+        </div>
+        <div class="tier reveal">
+          <div class="tier-label">Tier 3 — Verifier Web App</div>
+          <h3>Real-Time Verification</h3>
+          <p>Camera scan, image upload, or manual ID entry. Google Authenticator MFA protects every verification session.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="crypto-grid reveal">
+      <div class="crypto-card">
+        <span class="tag">AES-GCM</span>
+        <p>Authenticated encryption providing both confidentiality and integrity for every QR payload</p>
+      </div>
+      <div class="crypto-card">
+        <span class="tag">HKDF</span>
+        <p>Per-code key derivation — each QR code gets a unique cryptographic key</p>
+      </div>
+      <div class="crypto-card">
+        <span class="tag">SHA-256</span>
+        <p>Hash chaining ensures any tampering immediately invalidates the entire chain</p>
+      </div>
+      <div class="crypto-card">
+        <span class="tag">MFA</span>
+        <p>Google Authenticator integration for all administrative verification operations</p>
+      </div>
+      <div class="crypto-card">
+        <span class="tag">REVOKE</span>
+        <p>Real-time invalidation via distributed revocation list propagation</p>
+      </div>
+      <div class="crypto-card">
+        <span class="tag">REST</span>
+        <p>RESTful API design enables horizontal scaling and enterprise system integration</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── INTERACTIVE ARCHITECTURE TIMELINE ───────────────── -->
+<section id="timeline">
+  <div class="section-label reveal" style="color:var(--gold);">03 Interactive Architecture Timeline</div>
+  <h2 class="section-title reveal">Issue → Sign → Verify<br/>Revoke → Propagate</h2>
+
+  <div class="timeline-panel reveal">
+    <div class="timeline-track" id="timeline-track" role="list">
+      <div class="tl-node active" data-step="0" role="listitem">Issue</div>
+      <div class="tl-conn" data-conn="0"></div>
+      <div class="tl-node" data-step="1" role="listitem">Sign</div>
+      <div class="tl-conn" data-conn="1"></div>
+      <div class="tl-node" data-step="2" role="listitem">Verify</div>
+      <div class="tl-conn" data-conn="2"></div>
+      <div class="tl-node" data-step="3" role="listitem">Revoke</div>
+      <div class="tl-conn" data-conn="3"></div>
+      <div class="tl-node" data-step="4" role="listitem">Propagate</div>
+    </div>
+
+    <div class="timeline-stage" id="timeline-stage">
+      <div class="timeline-kicker" id="timeline-kicker">Step 1 · Issue</div>
+      <p id="timeline-copy">A QR payload is created with a unique ID, timestamp, and issuer metadata before entering the trust pipeline.</p>
+    </div>
+
+    <div class="timeline-actions">
+      <button id="tl-prev" class="btn-ghost" type="button">Previous</button>
+      <button id="tl-next" class="btn-primary" type="button">Next Step</button>
+      <button id="tl-autoplay" class="btn-ghost" type="button">Auto Play</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LIVE THREAT SIMULATOR ───────────────────────────── -->
+<section id="simulator">
+  <div class="section-label reveal" style="color:var(--cyan);">04 Live Threat Simulator</div>
+  <h2 class="section-title reveal">Tamper a QR<br/>See the Chain Break</h2>
+
+  <div class="sim-grid reveal">
+    <div class="sim-panel">
+      <div class="sim-head">
+        <span class="sim-chip live">Demo Live</span>
+        <span class="sim-caption">Mutation test: payload edit at block #4</span>
+      </div>
+
+      <div class="sim-chain" id="sim-chain">
+        <div class="sim-block ok" data-block="1">B1</div>
+        <div class="sim-link ok"></div>
+        <div class="sim-block ok" data-block="2">B2</div>
+        <div class="sim-link ok"></div>
+        <div class="sim-block ok" data-block="3">B3</div>
+        <div class="sim-link ok"></div>
+        <div class="sim-block watch" data-block="4">B4</div>
+        <div class="sim-link ok"></div>
+        <div class="sim-block ok" data-block="5">B5</div>
+      </div>
+
+      <div class="sim-actions">
+        <button id="tamper-btn" class="btn-primary" type="button">Tamper a QR</button>
+        <button id="reset-sim-btn" class="btn-ghost" type="button">Reset Demo</button>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <div class="sim-status-row">
+        <div>
+          <span class="sim-status-label">Current QR Status</span>
+          <strong id="qr-status" class="sim-status-badge safe">Verified</strong>
+        </div>
+        <div>
+          <span class="sim-status-label">Revocation List</span>
+          <strong id="revoke-status" class="sim-status-badge idle">Synced</strong>
+        </div>
+      </div>
+
+      <div class="sim-log" id="sim-log" aria-live="polite">
+        <div class="sim-log-line"><span class="sim-dot safe"></span>Chain integrity check: pass</div>
+        <div class="sim-log-line"><span class="sim-dot safe"></span>Signature validation: pass</div>
+        <div class="sim-log-line"><span class="sim-dot info"></span>Awaiting tamper event...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS ─────────────────────────────────────────────── -->
+<section id="stats">
+  <div class="section-label reveal" style="color:var(--neon);">05 Performance Results</div>
+  <h2 class="section-title reveal">Numbers That<br/>Prove It Works</h2>
+
+  <div class="stats-row reveal">
+    <div class="stat-block">
+      <span class="stat-val green counter" data-target="100" data-suffix="%">0%</span>
+      <span class="stat-lbl">Success Rate</span>
+      <span class="stat-sub">across 50,000 operations</span>
+    </div>
+    <div class="stat-block">
+      <span class="stat-val cyan counter" data-target="127" data-suffix="ms">0ms</span>
+      <span class="stat-lbl">Avg Response Time</span>
+      <span class="stat-sub">P95 at 194ms</span>
+    </div>
+    <div class="stat-block">
+      <span class="stat-val gold counter" data-target="8" data-suffix=".5%">0%</span>
+      <span class="stat-lbl">Mobile CPU Usage</span>
+      <span class="stat-sub">continuous operation</span>
+    </div>
+    <div class="stat-block">
+      <span class="stat-val pink counter" data-target="36" data-suffix="MB">0MB</span>
+      <span class="stat-lbl">Memory Footprint</span>
+      <span class="stat-sub">constant on mobile</span>
+    </div>
+    <div class="stat-block">
+      <span class="stat-val white counter" data-target="116" data-suffix="/s">0/s</span>
+      <span class="stat-lbl">Throughput</span>
+      <span class="stat-sub">50 concurrent users</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RQs ───────────────────────────────────────────────── -->
+<section id="rqs">
+  <div class="section-label reveal" style="color:var(--gold);">06 Research Questions</div>
+  <h2 class="section-title reveal">Inferred Research<br/>Questions</h2>
+  <div class="rq-note reveal">ℹ &nbsp;No explicit RQs stated in the paper — inferred from objectives &amp; problem statement.</div>
+
+  <div class="rq-list reveal">
+    <div class="rq-item">
+      <div class="rq-num">RQ1</div>
+      <div class="rq-body">How can blockchain-inspired cryptographic chaining within a centralised SOA ensure tamper-evident QR code registration and verification?</div>
+    </div>
+    <div class="rq-item">
+      <div class="rq-num">RQ2</div>
+      <div class="rq-body">How does per-code HKDF key derivation prevent cross-code compromise in QR encryption systems?</div>
+    </div>
+    <div class="rq-item">
+      <div class="rq-num">RQ3</div>
+      <div class="rq-body">Can real-time distributed blockchain propagation immediately revoke compromised QR codes without third-party dependency?</div>
+    </div>
+    <div class="rq-item">
+      <div class="rq-num">RQ4</div>
+      <div class="rq-body">Does B-PhishQR meet enterprise performance requirements: throughput, latency, concurrency, and mobile resource efficiency?</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LIMITATIONS ───────────────────────────────────────── -->
+<section id="limitations">
+  <div class="section-label reveal" style="color:var(--pink);">07 Limitations</div>
+  <h2 class="section-title reveal">Where It<br/><em>Falls Short</em></h2>
+
+  <div class="limit-grid">
+    <div class="limit-card reveal">
+      <div class="limit-id">L1</div>
+      <h3>Simulated Blockchain</h3>
+      <p>SQLite ≠ real distributed ledger. No genuine decentralisation, consensus, or Byzantine fault tolerance.</p>
+    </div>
+    <div class="limit-card reveal">
+      <div class="limit-id">L2</div>
+      <h3>Single-Server Testing</h3>
+      <p>All experiments ran on one cloud VM — no multi-region, distributed network, or real latency variance.</p>
+    </div>
+    <div class="limit-card reveal">
+      <div class="limit-id">L3</div>
+      <h3>No Offline Mode</h3>
+      <p>Requires constant internet for blockchain queries and key retrieval. Fails in constrained environments.</p>
+    </div>
+    <div class="limit-card reveal">
+      <div class="limit-id">L4</div>
+      <h3>Academic Prototype</h3>
+      <p>Not yet integrated with production blockchains, enterprise IAM systems, or third-party QR scanners.</p>
+    </div>
+    <div class="limit-card reveal">
+      <div class="limit-id">L5</div>
+      <h3>No Pen Testing</h3>
+      <p>Security assessment is qualitative only — no red-team exercises or formal cryptographic proofs.</p>
+    </div>
+    <div class="limit-card reveal">
+      <div class="limit-id">L6</div>
+      <h3>Simulated Mobile Tests</h3>
+      <p>500 simulation iterations ≠ extended field testing on real devices across diverse network conditions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── IMPROVEMENTS ──────────────────────────────────────── -->
+<section id="improvements">
+  <div class="section-label reveal">08 What Can Be Improved</div>
+  <h2 class="section-title reveal">My Critical<br/>Assessment</h2>
+
+  <div class="improve-list">
+    <div class="improve-item reveal">
+      <div class="improve-arrow">→</div>
+      <div class="improve-content">
+        <h3>Deploy a Real Blockchain</h3>
+        <p>Migrate from the simulated SQLite ledger to Hyperledger Fabric or an Ethereum-based permissioned chain with smart contracts for trustless, automated QR lifecycle management.</p>
+      </div>
+    </div>
+    <div class="improve-item reveal">
+      <div class="improve-arrow">→</div>
+      <div class="improve-content">
+        <h3>Enable Offline Verification</h3>
+        <p>Pre-cached blockchain snapshots or zero-knowledge proofs can enable full cryptographic verification without any network dependency.</p>
+      </div>
+    </div>
+    <div class="improve-item reveal">
+      <div class="improve-arrow">→</div>
+      <div class="improve-content">
+        <h3>Run Formal Penetration Testing</h3>
+        <p>Replace qualitative threat modelling with red-team exercises, CVE analysis, and formal cryptographic proofs to identify unmodelled attack vectors.</p>
+      </div>
+    </div>
+    <div class="improve-item reveal">
+      <div class="improve-arrow">→</div>
+      <div class="improve-content">
+        <h3>Build Native Mobile Apps</h3>
+        <p>Native iOS/Android with biometric MFA, push revocation alerts, and background verification — significantly reducing friction over the current web-based verifier.</p>
+      </div>
+    </div>
+    <div class="improve-item reveal">
+      <div class="improve-arrow">→</div>
+      <div class="improve-content">
+        <h3>Benchmark Against ML Models</h3>
+        <p>Head-to-head quantitative comparison with BarCI, XGBoost, and NLP-based quishing detectors using identical test datasets for rigorous validation.</p>
+      </div>
+    </div>
+    <div class="improve-item reveal">
+      <div class="improve-arrow">→</div>
+      <div class="improve-content">
+        <h3>Conduct Real-World Field Trials</h3>
+        <p>Enterprise pilots to surface adoption friction, real battery drain across device models, and multi-region network performance variance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── PRESENTER ─────────────────────────────────────────── -->
+<section id="presenter">
+  <div class="section-label reveal" style="color:var(--neon);">Appendix · Presenter</div>
+  <h2 class="section-title reveal">Meet the<br/>Presenter</h2>
+
+  <div class="presenter-inner">
+    <div class="presenter-photo-wrap reveal">
+      <div class="presenter-photo-frame">
+        <img class="presenter-photo" src="data:image/png;base64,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" alt="Philip Niron Nithianandan"/>
+        <div class="presenter-scan"></div>
+        <div class="presenter-bracket tl"></div>
+        <div class="presenter-bracket tr"></div>
+        <div class="presenter-bracket bl"></div>
+        <div class="presenter-bracket br"></div>
+      </div>
+      <div class="presenter-id-tag">
+        <div class="presenter-id-dot"></div>
+        <span class="presenter-id-text">ID_VERIFIED · PRESENTER · 2026</span>
+      </div>
+    </div>
+
+    <div class="presenter-info reveal">
+      <div class="presenter-role">Research Presenter</div>
+      <h2 class="presenter-name">
+        <span class="first">Philip Niron</span>
+        <span class="last">Nithianandan</span>
+      </h2>
+      <div class="presenter-divider"></div>
+      <p class="presenter-bio">
+        Presenting B-PhishQR — a blockchain-inspired framework for secure QR code verification against quishing attacks. This research addresses the critical gap in QR code security, proposing a three-tier architecture that combines AES-GCM encryption, HKDF key derivation, and real-time revocation for enterprise deployment.
+      </p>
+      <div class="presenter-tags">
+        <span class="presenter-tag">Blockchain Security</span>
+        <span class="presenter-tag">QR Verification</span>
+        <span class="presenter-tag">Cryptography</span>
+        <span class="presenter-tag">Anti-Phishing</span>
+        <span class="presenter-tag">Enterprise Systems</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TERMINAL FOOTER ───────────────────────────────────── -->
+<section id="terminal-footer">
+  <div class="terminal-box reveal">
+    <div class="terminal-bar">
+      <div class="t-dot r"></div>
+      <div class="t-dot y"></div>
+      <div class="t-dot g"></div>
+      <div class="terminal-title">b-phishqr — summary</div>
+    </div>
+    <div class="terminal-body">
+      <span class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">cat summary.txt</span></span>
+      <span class="t-line t-comment"># B-PhishQR — Key Takeaways</span>
+      <span class="t-line">&nbsp;</span>
+      <span class="t-line"><span class="t-out">[✓]</span> Practical blockchain-inspired security without decentralisation overhead</span>
+      <span class="t-line"><span class="t-out">[✓]</span> HKDF per-code key isolation — breach containment by design</span>
+      <span class="t-line"><span class="t-out">[✓]</span> Real-time revocation closes the gap traditional systems leave open</span>
+      <span class="t-line"><span class="t-out">[✓]</span> 100% success at 50K ops · 127ms avg · 8.5% CPU on mobile</span>
+      <span class="t-line"><span class="t-warn">[!]</span> Simulated blockchain is the paper's biggest unresolved weakness</span>
+      <span class="t-line"><span class="t-err">[→]</span> Future: production chain · offline mode · native apps · pen testing</span>
+      <span class="t-line">&nbsp;</span>
+      <span class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">open github.com/Rouwa/QRCodeApplication</span></span>
+      <span class="t-line"><span class="t-prompt">$ </span><span class="t-cursor"></span></span>
+    </div>
+  </div>
+
+  <div class="footer-meta reveal">
+    <div class="footer-logo">B-PhishQR</div>
+    <div>Yalda · Khan · Nepal &nbsp;|&nbsp; Yoobee Colleges, NZ</div>
+    <div>Telematics and Informatics Reports · 2026</div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
